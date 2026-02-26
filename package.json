@@ -1,0 +1,22 @@
+{
+  "name": "fireclaw",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.6.5",
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"pnpm --filter @fireclaw/server dev\" \"pnpm --filter @fireclaw/web dev\"",
+    "dev:server": "pnpm --filter @fireclaw/server dev",
+    "dev:web": "pnpm --filter @fireclaw/web dev",
+    "build": "pnpm --filter @fireclaw/server build && pnpm --filter @fireclaw/web build",
+    "typecheck": "pnpm --filter @fireclaw/server typecheck && pnpm --filter @fireclaw/web typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild"
+    ]
+  }
+}

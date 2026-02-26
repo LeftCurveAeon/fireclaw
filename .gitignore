@@ -1,0 +1,12 @@
+node_modules
+.env
+.env.local
+*.log
+apps/server/data
+apps/server/apps/server/data
+apps/web/.next
+apps/web/out
+.DS_Store
+
+
+apps/server/dist/
